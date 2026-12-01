@@ -7,10 +7,12 @@
 #import <mach/mach_time.h>
 #import <IOKit/hid/IOHIDEventSystem.h>
 #import <substrate.h>
-#import "explorer/OSExplorerWindow.h"
 #import <rocketbootstrap.h>
 #import "OSPreferences.h"
 #import "tutorial/OSTutorialController.h"
+
+// Theos 附带的 GraphicsServices 头把 GSSendEvent 声明为 void，但它实际返回 kern_return_t
+typedef int (*OSEGSSendEventFunc)(const GSEventRecord *record, mach_port_t port);
 
 extern "C" void BKSTerminateApplicationForReasonAndReportWithDescription(NSString *app, int a, int b, NSString *description);
 extern "C" void BKSHIDServicesSystemGestureIsStealingEvents(BOOL stealing);
@@ -751,7 +753,7 @@ static dispatch_once_t onceToken;
 	event.record.infoSize = 4;
 	event.orientationInfo.orientation = orientation;
 
-	int success = GSSendEvent((GSEventRecord*)&event, (mach_port_t)[self eventPort]);
+	int success = ((OSEGSSendEventFunc)GSSendEvent)((GSEventRecord*)&event, (mach_port_t)[self eventPort]);
 
 	return (success == 0);
 }

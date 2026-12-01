@@ -1,6 +1,7 @@
 #import "OSViewController.h"
 #import "missioncontrol/OSPaneThumbnail.h"
 #import "tutorial/OSTutorialController.h"
+#import <dlfcn.h>
 
 #define LP_VARIANCE 0.1
 

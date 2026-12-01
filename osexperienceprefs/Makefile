@@ -1,12 +1,12 @@
-ARCHS = arm64 armv7
+ARCHS = armv7
 
 VERSION=1.0.7
 
-include theos/makefiles/common.mk
+include $(THEOS)/makefiles/common.mk
 
 BUNDLE_NAME = OSExperiencePrefs
 OSExperiencePrefs_CFLAGS += -DVERSION=\"$(VERSION)\"
-OSExperiencePrefs_FILES = OSExperience.m ../OSPreferences.m ../Installer.xm
+OSExperiencePrefs_FILES = OSExperience.m ../OSPreferences.m
 OSExperiencePrefs_INSTALL_PATH = /Library/PreferenceBundles
 OSExperiencePrefs_FRAMEWORKS = UIKit
 OSExperiencePrefs_PRIVATE_FRAMEWORKS = Preferences

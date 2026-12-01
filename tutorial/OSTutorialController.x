@@ -658,8 +658,11 @@
 		self.snapped = true;
 
 		self.shouldStopAnimation = false;
-		[self.view addSubview:[self.circleViews firstObject]];
-		[self runSnapInstruction:[self.circleViews firstObject]];
+		UIView *firstCircleView = [self.circleViews count] ? [self.circleViews objectAtIndex:0] : nil;
+		if (firstCircleView){
+			[self.view addSubview:firstCircleView];
+			[self runSnapInstruction:firstCircleView];
+		}
 
 	}
 }

@@ -1,4 +1,5 @@
 #import "OSSwitcherBackgroundView.h"
+#import <QuartzCore/QuartzCore.h>
 
 #define lightColor [UIColor colorWithRed:60.0/255.0 green:60.0/255.0 blue:75.0/255.0 alpha:1]
 #define darkColor [UIColor colorWithRed:55.0/255.0 green:55.0/255.0 blue:65.0/255.0 alpha:1]
