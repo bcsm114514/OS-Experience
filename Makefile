@@ -22,7 +22,7 @@ OSExperience_FRAMEWORKS += UIKit QuartzCore CoreGraphics IOKit Security CoreText
 # SpringBoardFoundation 是 iOS 7 才有的框架，iOS 6.1 SDK 里不存在；
 # 代码里的 SBFakeStatusBarView / SBFStaticWallpaperView 都是 objc_getClass 运行时获取，无需链接
 OSExperience_PRIVATE_FRAMEWORKS += AppSupport GraphicsServices BackBoardServices
-OSExperience_LIBRARIES += rocketbootstrap objcipc MobileGestalt
+OSExperience_LIBRARIES += rocketbootstrap MobileGestalt
 # 插件注入 SpringBoard，SBWallpaperImage 等私有类只存在于 SpringBoard 运行时，链接时按未定义符号放行
 OSExperience_LDFLAGS += -undefined dynamic_lookup
 

@@ -36,23 +36,9 @@ jobs:
           unzip -q -o /tmp/iPhoneOS6.1.sdk.zip -d "$THEOS/sdks"
           test -d "$THEOS/sdks/iPhoneOS6.1.sdk"
 
-      - name: 安装私有库与头文件
+      - name: 安装头文件
         run: |
           set -euo pipefail
-          # libobjcipc：BigBoss 上的 armv7 + arm64 二进制
-          curl -L --retry 3 -o /tmp/libobjcipc.deb \
-            http://apt.thebigboss.org/repofiles/cydia/debs2.0/libobjcipc_1.0.2-1.deb
-          echo "9b6ca2b6cb0483e04d686f84561169e856cc63dbe297e34f14358a0eead52c58  /tmp/libobjcipc.deb" | shasum -a 256 -c -
-          ar p /tmp/libobjcipc.deb data.tar.lzma > /tmp/data.tar.lzma
-          python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.open('/tmp/data.tar.lzma').read())" > /tmp/data.tar
-          tar xf /tmp/data.tar -C /tmp
-
-          # 头文件来自 GitHub 源码仓库
-          git clone --quiet --depth 1 https://github.com/a1anyip/libobjcipc.git /tmp/libobjcipc-src
-          mkdir -p "$THEOS/include/objcipc" "$THEOS/lib"
-          cp /tmp/libobjcipc-src/*.h "$THEOS/include/objcipc/"
-          cp /tmp/usr/lib/libobjcipc.dylib "$THEOS/lib/"
-
           # 源码用的是平铺路径 #import <rocketbootstrap.h>
           cp "$THEOS/vendor/include/rocketbootstrap/rocketbootstrap.h" "$THEOS/include/"
 

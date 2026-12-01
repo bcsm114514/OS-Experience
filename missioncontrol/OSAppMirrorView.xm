@@ -1,7 +1,6 @@
 #import "OSAppMirrorView.h"
 #import "../include.h"
 #import <substrate.h>
-#import <objcipc/objcipc.h>
 #import "../OSPreferences.h"
 
 @interface OSContextServer : NSObject
